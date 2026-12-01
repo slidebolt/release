@@ -75,10 +75,11 @@ Every component repo is released first, layer by layer (see the workspace's
 ```bash
 ./build.sh --pin ..                     # versions.env := the tag at each HEAD
 ./build.sh --workspace .. --tag test    # optional: build and test locally
-git commit -am "release vX.Y.Z" && git tag vX.Y.Z && git push origin main vX.Y.Z
+git commit -am "release vX.Y.Z" && git push origin main   # no tag: promotion creates it
 ```
 
-Component tags publish their portable binaries first. The standalone Jenkins
+Do not push the release tag yourself: promotion refuses a version whose tag
+already exists. Component tags publish their portable binaries first. The standalone Jenkins
 candidate job then builds and tests the complete product. Its promotion job
 waits for every component asset, publishes the immutable
 `ghcr.io/slidebolt/release:vX.Y.Z` image and GitHub Release assets, verifies
